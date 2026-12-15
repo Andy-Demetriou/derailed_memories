@@ -46,3 +46,9 @@ Syntax checks passed. Dependency installation and browser navigation were unavai
 - Guard overlapping camera movements, reject accidental drag-to-tap interactions, and clean up carriage DOM on exit.
 - Fix global fixed canvas positioning leaking into artifact photographs; compact landscape and narrow portrait controls.
 - Syntax checks passed. Production build and browser interaction tests remain unverified (Vite unavailable and browser navigation blocked in development environment).
+
+## v1.0.3 sky hotfix
+Removed hard-edged diagonal light shafts from drawMist; retained fog and particles.
+
+## v1.0.4
+Chapter departures fade into fog, followed by silence and choice-specific reflections. W continues after 11 seconds; repeat journeys may skip. Final chapter retains a longer audio tail. Existing progress format unchanged.
