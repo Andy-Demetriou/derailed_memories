@@ -1,57 +1,54 @@
-# Derailed
+# DERAILED: Silent Memories
 
-Browser-based narrative game migrated from DerailedTest8.html. No backend or API keys required.
+* A game to find out who you are *
 
-## Local development
-Install Node.js 22 (22.12 or newer), then open a terminal in this folder:
+Made by Andy - Merry Christmas 
+---
 
-```sh
-npm install
-npm run check
-npm run dev
-```
-Open the local URL printed by Vite. Keep the generated package-lock.json and commit it to GitHub.
+**23:17.**
 
-## Production
-```sh
-npm run build
-npm run preview
-```
-Test the preview URL before deployment. Import the GitHub repository into Vercel, choose Vite, use the repository root, build command `npm run build`, output directory `dist`, and Node 22. No environment variables are required.
+A deserted railway. A distant train. A decision that cannot be undone.
 
-## Structure
-- index.html: interface markup
-- src/styles.css: visual styles
-- src/story.js: narrative, chapter and memory data
-- src/relics.js: artifact geometry and depth-buffer renderer
-- src/game.js: game loop, shared state, world rendering, audio, input, save and carriage UI
+Derailed: Silent Memories is a game that explores morality, memory, sacrifice and the consequences of human choice.
 
-The core remains together intentionally to preserve initialization order and shared state. Developer memory preview is disabled by default; for local development only, copy .env.example to .env.local and set VITE_PREVIEW_MEMORIES=true. Restart Vite. Production builds never enable this mode.
+Journey through mysterious chapters, each presenting a decision to be made. 
 
-Progress uses the original localStorage key, derailed.memories.v1. Saves are specific to the browser and origin; local prototype saves will not automatically transfer to a new Vercel domain. Narrative data is client-side and can be inspected by players using developer tools.
+Explore forgotten environments, uncover hidden artifacts and piece together memories left behind.
 
-## Release checks
-Syntax checks passed. Dependency installation and browser navigation were unavailable in the migration environment; production build and gameplay testing remain required. Test all four chapters, timed/untimed choices, all 16 routes, collectible disappearance, memory recovery and persistence, clock faces, artifact drag and flip, pause/resume, reset confirmation, audio and mobile controls. Check Safari, Chrome and Firefox.
+Every decision shapes your journey. Every memory tells a story.
 
-## Mobile compatibility update (1.0.1)
-- Touch-aware hints, labelled interaction button, horizontal swipe turns and safe-area layouts.
-- Canvas sizing follows its actual viewport; mobile pixel budget and adaptive resolution reduce rendering cost.
-- Backgrounding active gameplay pauses the journey; audio can recover on the next gesture.
-- Existing memory storage key and narrative/artifact modules are unchanged.
-- Syntax checks passed. Browser automation was blocked by the environment; verify portrait/landscape, all touch interactions, background/resume and physical iOS/Android performance before release.
+**What will your memories reveal?**
 
-## 1.0.2 — carriage and mobile polish
-- Independent carriage adaptive quality, reduced mobile window tessellation and artifact raster resolution.
-- Freeze carriage drawing during photo inspection; isolate navigation and restore focus on close.
-- Guard overlapping camera movements, reject accidental drag-to-tap interactions, and clean up carriage DOM on exit.
-- Fix global fixed canvas positioning leaking into artifact photographs; compact landscape and narrow portrait controls.
-- Syntax checks passed. Production build and browser interaction tests remain unverified (Vite unavailable and browser navigation blocked in development environment).
+## Play for free
 
-## v1.0.3 sky hotfix
-Removed hard-edged diagonal light shafts from drawMist; retained fog and particles.
+[**Play Derailed: Silent Memories**](https://derailed-memories.vercel.app/)
 
-## v1.0.4
-Chapter departures fade into fog, followed by silence and choice-specific reflections. W continues after 11 seconds; repeat journeys may skip. Final chapter retains a longer audio tail. Existing progress format unchanged.
+Available directly in your browser on desktop and mobile. No downloads or installations required.
 
-## v1.0.5
-The Last Memory unlocks when all 16 other memories are recovered, including on loading existing saves. Route history is retained but no longer displayed or required for the final reward.
+For the most immersive experience, play with headphones in a quiet, dark room.
+
+## How to play
+
+- Explore your surroundings and pay attention to the environment.
+- Interact with objects and uncover hidden memories.
+- Make decisions when faced with moral dilemmas.
+- Visit the Memory Carriage to inspect your recovered artifacts.
+- Discover all 16 hidden artifacts to unlock the final memory.
+
+Use your keyboard and mouse on desktop, or the on-screen touch controls on mobile. (When on mobile; go to settings and untick reduced motion for best experience)
+
+Accessibility settings include untimed gameplay, a visible countdown and reduced motion. 
+
+## Every journey is different
+
+Four chapters. 16 possible paths. Seventeen memories waiting to be recovered.
+
+Take your time. Look closely. Question everything.
+
+Sometimes, the smallest things carry the greatest meaning.
+
+---
+
+*The train moves on.*
+
+*The memories remain.*
