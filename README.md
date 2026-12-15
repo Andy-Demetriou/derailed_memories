@@ -39,3 +39,10 @@ Syntax checks passed. Dependency installation and browser navigation were unavai
 - Backgrounding active gameplay pauses the journey; audio can recover on the next gesture.
 - Existing memory storage key and narrative/artifact modules are unchanged.
 - Syntax checks passed. Browser automation was blocked by the environment; verify portrait/landscape, all touch interactions, background/resume and physical iOS/Android performance before release.
+
+## 1.0.2 — carriage and mobile polish
+- Independent carriage adaptive quality, reduced mobile window tessellation and artifact raster resolution.
+- Freeze carriage drawing during photo inspection; isolate navigation and restore focus on close.
+- Guard overlapping camera movements, reject accidental drag-to-tap interactions, and clean up carriage DOM on exit.
+- Fix global fixed canvas positioning leaking into artifact photographs; compact landscape and narrow portrait controls.
+- Syntax checks passed. Production build and browser interaction tests remain unverified (Vite unavailable and browser navigation blocked in development environment).

@@ -67,7 +67,7 @@ function relicMesh(id,emit){
 export const relicGeometry=Object.fromEntries(Object.keys(memoryNames).map(id=>{const faces=[];relicMesh(id,(p,col)=>{const m=col.match(/^#([0-9a-f]{6})$/i);faces.push({p,col,rgb:m?parseInt(m[1],16):-1})});return [id,faces]}));
 const relicSurface=document.createElement('canvas'), relicCtx=relicSurface.getContext('2d');
 const relicBuffers=new Map();
-export function drawRelic(ctx,group,w,h,f){
+export function drawRelic(ctx,group,w,h,f,maxScale=1.5){
  if(!group.parts.length)return;
  let x0=w,y0=h,x1=0,y1=0;
  const polys=group.parts.map(({q,rgb})=>{
@@ -89,7 +89,7 @@ export function drawRelic(ctx,group,w,h,f){
  });
  x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(w,Math.ceil(x1));y1=Math.min(h,Math.ceil(y1));
  if(x1<=x0||y1<=y0)return;
- const k=Math.min(1.5,600/Math.max(x1-x0,y1-y0)),W=Math.ceil((x1-x0)*k),H=Math.ceil((y1-y0)*k);
+ const k=Math.min(maxScale,600/Math.max(x1-x0,y1-y0)),W=Math.ceil((x1-x0)*k),H=Math.ceil((y1-y0)*k);
  if(!W||!H)return; const bucketW=Math.ceil(W/32)*32,bucketH=Math.ceil(H/32)*32;let buf=relicBuffers.get(group.id);if(!buf||buf.im.width< W||buf.im.height<H){const bw=Math.max(bucketW,buf?.im.width||0),bh=Math.max(bucketH,buf?.im.height||0);buf={im:relicCtx.createImageData(bw,bh),depth:new Float32Array(bw*bh)};relicBuffers.set(group.id,buf)}
  const im=buf.im,depth=buf.depth,data=im.data,stride=im.width;
  for(let y=0;y<H;y++){const r=y*stride;depth.fill(0,r,r+W);data.fill(0,r*4,(r+W)*4)}

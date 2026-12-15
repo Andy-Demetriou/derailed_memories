@@ -66,3 +66,25 @@ body.reduced *,body.reduced *::before,body.reduced *::after{animation-duration:.
  #intro h1{font-size:clamp(36px,12vh,76px)}#intro p{margin:4px 0}#begin{margin-top:8px!important}#intro>button:not(#settings){padding:8px;margin-top:4px}
  .carriageNote{max-height:calc(100dvh - 32px)}.memoryFace canvas{max-height:30dvh;object-fit:contain}
 }
+
+/* Carriage inspection is a separate, stable overlay. */
+.carriageCanvas{position:absolute;inset:0}
+#memoryArchive.inspecting .carriageHud{visibility:hidden}
+#memoryArchive.inspecting .roomTop{visibility:hidden}
+#memoryArchive.inspecting #archiveList::after{content:'';position:absolute;inset:0;background:#10130f99;z-index:2;pointer-events:none}
+.carriageNote{z-index:3;max-height:calc(100% - 32px);overscroll-behavior:contain;scrollbar-width:thin}
+.memoryFace canvas{position:static;inset:auto;max-width:100%;object-fit:contain}
+.memoryPhotoInner{transform:rotateY(0deg);-webkit-transform-style:preserve-3d}
+.memoryActions button{min-height:44px}
+@media(any-pointer:coarse){
+ .carriageNote{width:min(460px,calc(100% - 24px));max-height:calc(100% - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));padding:8px;animation:appear .2s ease both}
+ .memoryFace{padding:12px}.memoryFace canvas{max-height:35svh}.memoryBack h2{font-size:20px}.memoryBack p{margin:10px 0;font-size:16px;line-height:1.4}
+ .carriageControls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:480px;margin:auto}.carriageControls button{padding:4px;font-size:12px;min-width:0}
+ #touch:not([hidden]){width:min(calc(100% - 24px),370px);grid-template-columns:repeat(4,minmax(0,1fr)) minmax(70px,1.5fr)}
+ #caption{max-height:28svh}#leave{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px)}
+}
+@media(any-pointer:coarse) and (orientation:landscape){
+ #touch:not([hidden]){width:auto;grid-template-columns:repeat(4,44px) 1fr 84px}
+ .carriageNote{width:min(420px,calc(100% - 32px));padding:4px}.memoryFace{padding:8px}.memoryFace canvas{max-height:28svh}.memoryFront h2{margin:6px 0;font-size:17px}.memoryBack h2{font-size:18px;padding-bottom:4px}.memoryBack p{font-size:14px;margin:5px 0}.memoryMeta{font-size:12px;line-height:1.35;padding-top:4px}.memoryActions{margin-top:4px}
+ .carriageHud .routeMarks{display:none}.carriageHud p{margin:2px 0}.carriageHud{padding-top:2px}
+}
