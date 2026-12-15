@@ -1,0 +1,34 @@
+# Derailed
+
+Browser-based narrative game migrated from DerailedTest8.html. No backend or API keys required.
+
+## Local development
+Install Node.js 22 (22.12 or newer), then open a terminal in this folder:
+
+```sh
+npm install
+npm run check
+npm run dev
+```
+Open the local URL printed by Vite. Keep the generated package-lock.json and commit it to GitHub.
+
+## Production
+```sh
+npm run build
+npm run preview
+```
+Test the preview URL before deployment. Import the GitHub repository into Vercel, choose Vite, use the repository root, build command `npm run build`, output directory `dist`, and Node 22. No environment variables are required.
+
+## Structure
+- index.html: interface markup
+- src/styles.css: visual styles
+- src/story.js: narrative, chapter and memory data
+- src/relics.js: artifact geometry and depth-buffer renderer
+- src/game.js: game loop, shared state, world rendering, audio, input, save and carriage UI
+
+The core remains together intentionally to preserve initialization order and shared state. Developer memory preview is disabled by default; for local development only, copy .env.example to .env.local and set VITE_PREVIEW_MEMORIES=true. Restart Vite. Production builds never enable this mode.
+
+Progress uses the original localStorage key, derailed.memories.v1. Saves are specific to the browser and origin; local prototype saves will not automatically transfer to a new Vercel domain. Narrative data is client-side and can be inspected by players using developer tools.
+
+## Release checks
+Syntax checks passed. Dependency installation and browser navigation were unavailable in the migration environment; production build and gameplay testing remain required. Test all four chapters, timed/untimed choices, all 16 routes, collectible disappearance, memory recovery and persistence, clock faces, artifact drag and flip, pause/resume, reset confirmation, audio and mobile controls. Check Safari, Chrome and Firefox.
