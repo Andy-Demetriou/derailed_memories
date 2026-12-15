@@ -32,3 +32,10 @@ Progress uses the original localStorage key, derailed.memories.v1. Saves are spe
 
 ## Release checks
 Syntax checks passed. Dependency installation and browser navigation were unavailable in the migration environment; production build and gameplay testing remain required. Test all four chapters, timed/untimed choices, all 16 routes, collectible disappearance, memory recovery and persistence, clock faces, artifact drag and flip, pause/resume, reset confirmation, audio and mobile controls. Check Safari, Chrome and Firefox.
+
+## Mobile compatibility update (1.0.1)
+- Touch-aware hints, labelled interaction button, horizontal swipe turns and safe-area layouts.
+- Canvas sizing follows its actual viewport; mobile pixel budget and adaptive resolution reduce rendering cost.
+- Backgrounding active gameplay pauses the journey; audio can recover on the next gesture.
+- Existing memory storage key and narrative/artifact modules are unchanged.
+- Syntax checks passed. Browser automation was blocked by the environment; verify portrait/landscape, all touch interactions, background/resume and physical iOS/Android performance before release.
