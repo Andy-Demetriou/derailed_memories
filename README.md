@@ -52,3 +52,6 @@ Removed hard-edged diagonal light shafts from drawMist; retained fog and particl
 
 ## v1.0.4
 Chapter departures fade into fog, followed by silence and choice-specific reflections. W continues after 11 seconds; repeat journeys may skip. Final chapter retains a longer audio tail. Existing progress format unchanged.
+
+## v1.0.5
+The Last Memory unlocks when all 16 other memories are recovered, including on loading existing saves. Route history is retained but no longer displayed or required for the final reward.
