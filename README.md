@@ -9,3 +9,10 @@ A game to find out who you are.
 - Tap Shift to turn a memory photograph over or back.
 - Esc to pause or go back.
 
+## Gameplay
+
+Find all the secrets. Take your time. Discover truth. See.
+
+## Memory Carriage
+
+Can you find all 17 artifacts?
