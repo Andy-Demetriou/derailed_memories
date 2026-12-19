@@ -1,18 +1,22 @@
 {
-  "name": "derailed",
-  "version": "1.0.5",
+  "name": "derailed-threejs-experiment",
+  "version": "1.1.0-experimental.54",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "node --check src/game.js && node --check src/story.js && node --check src/relics.js"
+    "check": "node --check src/piano.js && node --check src/game.js && node --check src/story.js && node --check src/relics.js && node --check src/carriage3d.js && node --check src/railway3d.js && node --check src/coaches.js && node --check src/locomotive.js && node --check src/landscape.js && node --check src/outdoorProps.js && node --check src/headlights.js && node --check src/journeyControls.js && node --check src/winter.js && node --check src/platform.js && node --check src/architecture.js && node --check src/ending.js && node --check src/soundscape.js && node --check src/memoryProgress.js && node --check src/carriageAtmosphere.js && node --check src/keepsakes.js",
+    "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
     "vite": "^7.0.0"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
   }
 }
