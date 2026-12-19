@@ -16,3 +16,7 @@ Find all the secrets. Take your time. Discover truth. See.
 ## Memory Carriage
 
 Can you find all 17 artifacts?
+
+## Experience
+
+For the best experience play on a computer with headphones.
