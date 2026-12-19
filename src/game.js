@@ -792,7 +792,11 @@ function key(k){
 }
 
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-function syncMotion(){reduced=motionPreference.matches;document.body.classList.toggle('reduced',reduced)}
+// Touch screens keep the full journey. Adaptive resolution remains independent.
+function syncMotion(){
+ reduced=motionPreference.matches&&!touchDevice.matches;
+ document.body.classList.toggle('reduced',reduced);
+}
 syncMotion();
 motionPreference.addEventListener?.('change',syncMotion);
 function setWinter(on,persist=true){
@@ -909,4 +913,4 @@ if(window.AudioContext||window.webkitAudioContext){
  if(!document.hidden)sound();
  refreshTitleAudio();
 }else dock.hidden=true;
-touchDevice.addEventListener?.('change',()=>{resize();render()});
+touchDevice.addEventListener?.('change',()=>{syncMotion();resize();render()});
